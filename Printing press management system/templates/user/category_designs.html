@@ -1,0 +1,35 @@
+{% extends "user_layout.html" %}
+{% block content %}
+
+<h2>{{ category }} Designs</h2>
+
+<div class="design-container">
+
+{% for design in designs %}
+
+<div class="design-card">
+
+<img src="{{ url_for('static', filename='images/' ~ design.image) }}" width="250">
+
+<h3>{{ design.title }}</h3>
+
+<p static/images/Bannerdesign.png>Price : ₹{{ design.price }}</p>
+
+<form action="/user/book/{{ design.id }}" method="POST">
+
+<input type="number" name="quantity" min="1" required>
+
+<button>Book Now</button>
+
+</form>
+</div>
+
+{% endfor %}
+
+</div>
+<!-- BACK BUTTON -->
+<div class="back-btn">
+<a href="/user/designs">← Back to Design Gallery</a>
+</div>
+
+{% endblock %}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>User Profile</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body class="profile-page">
+
+<canvas id="bgCanvas"></canvas>
+
+<div class="profile-container">
+
+<div class="profile-card">
+
+<h1>User Profile</h1>
+
+<div class="profile-info">
+
+<div class="info-row">
+<span class="label">Name :</span>
+<span class="value">{{ user.name }}</span>
+</div>
+
+<div class="info-row">
+<span class="label">Email :</span>
+<span class="value">{{ user.email }}</span>
+</div>
+
+<div class="info-row">
+<span class="label">Phone :</span>
+<span class="value">{{ user.phone }}</span>
+</div>
+
+<div class="info-row">
+<span class="label">Address :</span>
+<span class="value">{{ user.address }}</span>
+</div>
+
+</div>
+
+<!-- BACK BUTTON -->
+<div class="back-btn">
+<a href="/user/dashboard">← Back to Dashboard</a>
+</div>
+
+</div>
+</div>
+
+<script src="{{ url_for('static', filename='js/background.js') }}"></script>
+
+</body>
+</html>

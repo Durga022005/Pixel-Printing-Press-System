@@ -1,0 +1,38 @@
+{% extends "user_layout.html" %}
+{% block content %}
+
+<div class="center-box">
+
+    <div class="order-box">
+
+        <h2>Place Order</h2>
+
+        <form method="POST">
+
+            <label>Select Design:</label>
+            <select name="design_id" required>
+                {% for service in services %}
+                <option value="{{ service.id }}">
+                    {{ service.title }} - ₹{{ service.price }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <br><br>
+
+            <label>Quantity:</label>
+            <input type="number" name="quantity" min="1" required>
+
+            <br><br>
+
+            <button type="submit">Place Order</button>
+
+        </form>
+    </div>
+
+</div>
+<!-- BACK BUTTON -->
+<div class="back-btn">
+<a href="/user/dashboard">← Back to Dashboard</a>
+</div>
+{% endblock %}

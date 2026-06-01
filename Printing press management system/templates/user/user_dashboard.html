@@ -1,0 +1,75 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="dashboard-center">
+
+<h2 class="dashboard-title">Welcome to User Dashboard</h2>
+
+<!-- ===== STATISTICS SECTION ===== -->
+
+<div class="stats-container">
+
+<div class="stat-card total-card">
+<h3>Total Orders</h3>
+<h1>{{ total }}</h1>
+</div>
+
+<div class="stat-card pending-card">
+<h3>Pending Orders</h3>
+<h1>{{ pending }}</h1>
+</div>
+
+<div class="stat-card completed-card">
+<h3>Completed Orders</h3>
+<h1>{{ completed }}</h1>
+</div>
+
+{% if session.get('role') == 'admin' %}
+
+{% endif %}
+
+</div>
+
+<br>
+
+<!-- ===== DASHBOARD CARDS ===== -->
+
+<div class="dashboard-cards">
+
+<div class="card">
+<h3>Place New Order</h3>
+<p>Create a new printing request quickly and easily.</p>
+<a href="/user/place_order">
+<button>Place Order</button>
+</a>
+</div>
+
+<div class="card">
+<h3>My Orders</h3>
+<p>View and track all your previous printing orders.</p>
+<a href="/user/orders">
+<button>View Orders</button>
+</a>
+</div>
+
+<div class="card">
+<h3>Profile</h3>
+<p>Manage your account and personal details.</p>
+<a href="/user/profile">
+<button>View Profile</button>
+</a>
+</div>
+
+<div class="card">
+<h3>Design Gallery</h3>
+<p>Browse available poster, banner and card designs.</p>
+<a href="/user/designs">
+<button>Explore Designs</button>
+</a>
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

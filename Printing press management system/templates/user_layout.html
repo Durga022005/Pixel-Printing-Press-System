@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>pixel Printing Press</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class='navbar'>
+
+<div class="logo">
+Pixel Printing Press
+</div>
+
+<div class="nav-links">
+    
+    <a href="/">Home</a>
+    <a href="/user/dashboard">Dashboard</a>
+    <a href="/user/designs">Design Gallery</a>
+    <a href="/user/orders">My Orders</a>
+    <a href="/admin/orders">Admin Login</a>
+    <a href="/logout">Logout</a></nav>
+
+{% block content %}
+{% endblock %}
+
+</body>
+</html>

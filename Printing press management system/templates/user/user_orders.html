@@ -1,0 +1,45 @@
+{% extends "user_layout.html" %}
+{% block content %}
+
+<div class="page-center">
+
+<div class="glass-box">
+
+<h3>My Orders</h3>
+
+<table border="0">
+<tr>
+    <th>ID</th>
+    <th>Service</th>
+    <th>Quantity</th>
+    <th>Total</th>
+    <th>Status</th>
+</tr>
+
+{% for order in orders %}
+<tr>
+    <td>{{ order.order_id}}</td>
+    <td>{{ order.service_name }}</td>
+    <td>{{ order.quantity }}</td>
+    <td>₹{{ order.total_amount }}</td>
+    
+
+<td>
+<a href="/track_order/{{ order.order_id }}" class="track-btn">
+Track
+</a>
+</td>
+
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+</div>
+
+<!-- BACK BUTTON -->
+<div class="back-btn-container">
+<a href="/user/dashboard">← Back to Dashboard</a>
+</div>
+{% endblock %}

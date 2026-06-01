@@ -1,0 +1,73 @@
+{% extends "admin_layout.html" %}
+{% block content %}
+
+<div class="orders-box">
+
+<h3>All Orders</h3>
+
+<table>
+<tr>
+    <th>User</th>
+    <th>Service</th>
+    <th>Qty</th>
+    <th>Total</th>
+    <th>Status</th>
+    <th>Update</th>
+    <th>Delete</th>
+</tr>
+
+{% for order in orders %}
+<tr>
+
+    <td>{{ order.name }}</td>
+
+    <td>{{ order.service_name }}</td>
+
+    <td>{{ order.quantity }}</td>
+
+    <td>₹{{ order.total_amount }}</td>
+
+    <td>
+        <span class="status {{ order.order_status.lower() }}">
+            {{ order.order_status }}
+        </span>
+    </td>
+
+    <td>
+        <form method="POST" action="/admin/update_status/{{ order.order_id }}">
+            
+            <select name="status">
+
+                <option {% if order.order_status=="Pending" %}selected{% endif %}>Pending</option>
+
+                <option {% if order.order_status=="Printing" %}selected{% endif %}>Printing</option>
+
+                <option {% if order.order_status=="Completed" %}selected{% endif %}>Completed</option>
+
+                <option {% if order.order_status=="Delivered" %}selected{% endif %}>Delivered</option>
+
+            </select>
+
+            <button type="submit">Update</button>
+
+        </form>
+    </td>
+
+    <td>
+
+        <form action="/admin/delete_order/{{ order.order_id }}" method="POST">
+
+<button type="submit">Delete</button>
+
+        </form>
+
+    </td>
+    
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+{% endblock %}

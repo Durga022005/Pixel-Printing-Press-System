@@ -1,0 +1,63 @@
+{% extends "user_layout.html" %}
+{% block content %}
+
+<div class="page-center">
+
+<div class="track-container">
+
+<h2>Order Tracking</h2>
+
+<p><b>Order ID:</b> {{ order.order_id }}</p><br>
+<p><b>Status:</b> {{ order.order_status }}</p>
+
+{% set step = 0 %}
+
+{% if order.order_status == "Pending" %}
+{% set step = 1 %}
+{% elif order.order_status == "Printing" %}
+{% set step = 2 %}
+{% elif order.order_status == "Completed" %}
+{% set step = 3 %}
+{% elif order.order_status == "Delivered" %}
+{% set step = 4 %}
+{% endif %}
+
+<div class="progressbar">
+
+<div class="step {% if step >= 1 %}active{% endif %}">
+<div class="circle"></div>
+<p>Pending</p>
+</div>
+
+<div class="line {% if step >= 2 %}active-line{% endif %}"></div>
+
+<div class="step {% if step >= 2 %}active{% endif %}">
+<div class="circle"></div>
+<p>Printing</p>
+</div>
+
+<div class="line {% if step >= 3 %}active-line{% endif %}"></div>
+
+<div class="step {% if step >= 3 %}active{% endif %}">
+<div class="circle"></div>
+<p>Completed</p>
+</div>
+
+<div class="line {% if step >= 4 %}active-line{% endif %}"></div>
+
+<div class="step {% if step >= 4 %}active{% endif %}">
+<div class="circle"></div>
+<p>Delivered</p>
+</div>
+
+</div>
+
+<br>
+
+<br><a href="/user/orders" class="back-btn">Back to Orders</a>
+
+</div>
+
+</div>
+
+{% endblock %}

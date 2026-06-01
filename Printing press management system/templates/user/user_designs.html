@@ -1,0 +1,35 @@
+{% extends "user_layout.html" %}
+{% block content %}
+
+<h2 class="gallery-title">Design Gallery</h2>
+
+<div class="design-container">
+
+<a href="/user/category/Poster">
+<div class="design-card">
+<img src="{{ url_for('static', filename='images/poster.png') }}" width="250">
+<h3>Posters</h3>
+</div>
+</a>
+
+<a href="/user/category/Banner">
+<div class="design-card">
+<img src="{{ url_for('static', filename='images/banner.png') }}" width="250">
+<h3>Banners</h3>
+</div>
+</a>
+
+<a href="/user/category/Card">
+<div class="design-card">
+<img src="{{ url_for('static', filename='images/card.png') }}" width="250">
+<h3>Business Cards</h3>
+</div>
+</a>
+
+
+</div>
+<!-- BACK BUTTON -->
+<div class="back-btn">
+<a href="/user/dashboard">← Back to Dashboard</a>
+</div>
+{% endblock %}

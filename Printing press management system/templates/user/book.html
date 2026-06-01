@@ -1,0 +1,39 @@
+{% extends "user_layout.html" %}
+{% block content %}
+
+<h2>Book Design</h2>
+
+<div class="booking-box">
+
+<img src="{{ url_for('static', filename='images/poster.png') }}"
+class="design-img"
+onclick="openPreview(this.src)">
+
+    <h3>{{ design.title }}</h3>
+    <p>Price: ₹ {{ design.price }}</p>
+
+    <form method="POST">
+
+<div class="form-row">
+<label>Quantity</label>
+<input type="number" name="quantity" min="1" required>
+</div>
+
+<div class="form-row">
+<label>Binding Type</label>
+<select name="binding">
+<option>Spiral</option>
+<option>Hard Cover</option>
+<option>Normal</option>
+</select>
+</div>
+
+        <button type="submit" class="book-btn">
+            Confirm Booking
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}
